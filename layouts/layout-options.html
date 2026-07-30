@@ -1,0 +1,419 @@
+<title>Office Fit-Out &mdash; Three Layout Options</title>
+<style>
+:root{
+  --paper:#F6F5F2; --sheet:#FFFFFF; --plate:#FAF9F6;
+  --ink:#1A1D22; --ink-2:#4A5058; --ink-3:#7C838C;
+  --rule:#DAD7D1; --rule-2:#EAE7E2;
+  --poche:#23272E; --part:#3A4048;
+  --retained:#A9AEB4; --retained-fill:#E4E2DE;
+  --accent:#C4381F; --accent-soft:#F0DED9;
+  --open:#F1F0EC; --serv:#ECEAE5;
+  --furn:#8A9099;
+  --good:#3F7A52; --warn:#A8722A;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#131519; --sheet:#191C21; --plate:#1E2127;
+    --ink:#E9E7E3; --ink-2:#A8AEB6; --ink-3:#767D86;
+    --rule:#2C3139; --rule-2:#232830;
+    --poche:#CDD2D8; --part:#AFB6BE;
+    --retained:#5A616A; --retained-fill:#22262C;
+    --accent:#F2694A; --accent-soft:#3A241E;
+    --open:#1B1E24; --serv:#20242A;
+    --furn:#6B727B;
+    --good:#6FB287; --warn:#D3A15C;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131519; --sheet:#191C21; --plate:#1E2127;
+  --ink:#E9E7E3; --ink-2:#A8AEB6; --ink-3:#767D86;
+  --rule:#2C3139; --rule-2:#232830;
+  --poche:#CDD2D8; --part:#AFB6BE;
+  --retained:#5A616A; --retained-fill:#22262C;
+  --accent:#F2694A; --accent-soft:#3A241E;
+  --open:#1B1E24; --serv:#20242A;
+  --furn:#6B727B;
+  --good:#6FB287; --warn:#D3A15C;
+}
+:root[data-theme="light"]{
+  --paper:#F6F5F2; --sheet:#FFFFFF; --plate:#FAF9F6;
+  --ink:#1A1D22; --ink-2:#4A5058; --ink-3:#7C838C;
+  --rule:#DAD7D1; --rule-2:#EAE7E2;
+  --poche:#23272E; --part:#3A4048;
+  --retained:#A9AEB4; --retained-fill:#E4E2DE;
+  --accent:#C4381F; --accent-soft:#F0DED9;
+  --open:#F1F0EC; --serv:#ECEAE5;
+  --furn:#8A9099;
+  --good:#3F7A52; --warn:#A8722A;
+}
+
+*{box-sizing:border-box;}
+body{margin:0;}
+.wrap{
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --cond:"Helvetica Neue Condensed","Arial Narrow","Roboto Condensed",
+         "Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  padding:clamp(16px,3vw,44px) clamp(14px,3vw,32px) 80px;
+  -webkit-font-smoothing:antialiased;
+}
+.inner{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px,4vw,52px);}
+
+/* ---------- title block ---------- */
+.titleblock{
+  border:1px solid var(--rule); background:var(--sheet);
+  display:grid; grid-template-columns:1fr auto;
+}
+.tb-main{padding:clamp(20px,3vw,34px); border-right:1px solid var(--rule);}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 14px;
+}
+h1{
+  font-family:var(--cond); font-weight:700; font-size:clamp(30px,5.2vw,52px);
+  line-height:1.02; letter-spacing:-.005em; margin:0 0 14px; text-wrap:balance;
+  text-transform:uppercase;
+}
+.lede{margin:0; color:var(--ink-2); max-width:60ch; font-size:clamp(15px,1.6vw,17px);}
+.tb-meta{
+  padding:clamp(18px,2.4vw,26px); display:flex; flex-direction:column; gap:14px;
+  min-width:190px; justify-content:center;
+}
+.meta-row{display:flex; flex-direction:column; gap:2px;}
+.meta-k{
+  font-family:var(--mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.meta-v{font-family:var(--mono); font-size:15px; font-variant-numeric:tabular-nums;}
+
+/* ---------- brief ---------- */
+.brief{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule);
+  border:1px solid var(--rule);}
+.brief > div{background:var(--sheet); padding:20px 22px;}
+.brief h2{
+  font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+  margin:0 0 12px; color:var(--ink-3); font-weight:600;
+}
+.brief ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:7px;
+  font-size:14.5px; color:var(--ink-2);}
+.brief li::marker{color:var(--accent);}
+.brief strong{color:var(--ink); font-weight:600;}
+
+/* ---------- sheets ---------- */
+.sheet{border:1px solid var(--rule); background:var(--sheet);}
+.sheet-head{
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  padding:18px clamp(18px,2.4vw,26px); border-bottom:1px solid var(--rule);
+}
+.opt-tag{
+  font-family:var(--cond); font-weight:700; font-size:34px; line-height:1;
+  color:var(--accent); letter-spacing:.02em;
+}
+.sheet-title{
+  font-family:var(--cond); font-weight:700; text-transform:uppercase;
+  font-size:clamp(19px,2.4vw,25px); letter-spacing:.03em; margin:0; flex:1 1 240px;
+}
+.sheet-thesis{color:var(--ink-2); font-size:14.5px; margin:0; flex:1 1 100%; max-width:72ch;}
+.plan-frame{padding:clamp(10px,2vw,22px); background:var(--plate); overflow-x:auto;}
+svg.plan{display:block; width:100%; height:auto; min-width:620px;}
+
+.sheet-foot{
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:1px; background:var(--rule); border-top:1px solid var(--rule);
+}
+.sheet-foot > section{background:var(--sheet); padding:20px clamp(18px,2.4vw,24px);}
+.sheet-foot h3{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 14px; font-weight:600;
+}
+table.sched{width:100%; border-collapse:collapse; font-size:14px;}
+table.sched th, table.sched td{
+  text-align:left; padding:6px 8px 6px 0; border-bottom:1px solid var(--rule-2);
+}
+table.sched th{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600;
+}
+table.sched td.n{
+  text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums;
+  padding-right:0; white-space:nowrap;
+}
+table.sched tr.total td{
+  border-bottom:none; border-top:1.5px solid var(--rule); font-weight:600; padding-top:9px;
+}
+.tradeoffs{display:flex; flex-direction:column; gap:12px; font-size:14.5px;}
+.to{display:grid; grid-template-columns:16px 1fr; gap:10px; color:var(--ink-2);}
+.to .m{font-family:var(--mono); font-weight:700; line-height:1.5;}
+.to.plus .m{color:var(--good);}
+.to.minus .m{color:var(--warn);}
+.to strong{color:var(--ink); font-weight:600;}
+
+/* ---------- matrix ---------- */
+.matrix-wrap{border:1px solid var(--rule); background:var(--sheet);}
+.matrix-wrap > h2, .notes > h2{
+  font-family:var(--cond); text-transform:uppercase; letter-spacing:.03em;
+  font-size:clamp(18px,2.2vw,23px); margin:0; padding:18px clamp(18px,2.4vw,26px);
+  border-bottom:1px solid var(--rule); font-weight:700;
+}
+.scroll{overflow-x:auto;}
+table.matrix{width:100%; border-collapse:collapse; font-size:14.5px; min-width:600px;}
+table.matrix th, table.matrix td{padding:11px clamp(12px,1.6vw,20px); text-align:left;
+  border-bottom:1px solid var(--rule-2);}
+table.matrix thead th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); border-bottom:1px solid var(--rule); font-weight:600; vertical-align:bottom;
+}
+table.matrix thead th span{display:block; color:var(--accent); font-size:15px; letter-spacing:.02em;}
+table.matrix tbody th{
+  font-weight:500; color:var(--ink-2); font-size:13.5px; width:26%;
+}
+table.matrix td{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13.5px;}
+table.matrix tbody tr:last-child td, table.matrix tbody tr:last-child th{border-bottom:none;}
+.best{color:var(--accent); font-weight:600;}
+
+/* ---------- notes ---------- */
+.notes{border:1px solid var(--rule); background:var(--sheet);}
+.notes-body{padding:20px clamp(18px,2.4vw,26px); display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px;}
+.notes h3{font-family:var(--mono); font-size:10.5px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 10px; font-weight:600;}
+.notes p, .notes li{font-size:14px; color:var(--ink-2); margin:0;}
+.notes ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:7px;}
+.notes li::marker{color:var(--accent);}
+
+/* ---------- key ---------- */
+.key{display:flex; flex-wrap:wrap; gap:18px 26px; padding:14px clamp(18px,2.4vw,26px);
+  border-top:1px solid var(--rule); background:var(--sheet);}
+.key div{display:flex; align-items:center; gap:8px; font-family:var(--mono);
+  font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3);}
+.sw{width:22px; height:11px; border:1px solid var(--rule); flex:none;}
+.sw.w{background:var(--poche); border-color:var(--poche);}
+.sw.r{background:var(--retained-fill); border-color:var(--retained);}
+.sw.o{background:var(--open);}
+.sw.s{background:var(--serv);}
+
+/* ---------- SVG drawing conventions ---------- */
+svg.plan text{font-family:var(--cond); fill:var(--ink); text-anchor:middle;}
+svg.plan .plate{fill:var(--sheet); stroke:none;}
+svg.plan .ext-wall{fill:var(--poche);}
+svg.plan .part{fill:var(--part);}
+svg.plan .room{fill:none;}
+svg.plan .open{fill:var(--open);}
+svg.plan .none{fill:none;}
+svg.plan .serv{fill:var(--serv);}
+svg.plan .rlabel{font-weight:700; fill:var(--accent);}
+svg.plan .rarea{font-size:205px; fill:var(--ink-2); font-family:var(--mono); letter-spacing:0;}
+svg.plan .rsub{font-size:180px; fill:var(--ink-3); font-family:var(--mono); letter-spacing:12px;}
+svg.plan .door{fill:none; stroke:var(--ink-3); stroke-width:34; stroke-dasharray:90 70;}
+svg.plan .leaf{stroke:var(--part); stroke-width:60;}
+svg.plan .shaft{fill:var(--retained-fill); stroke:var(--retained); stroke-width:40;}
+svg.plan .shaftx{stroke:var(--retained); stroke-width:34;}
+svg.plan .fixzone{fill:var(--retained-fill); stroke:none;}
+svg.plan .fixwall{fill:var(--retained);}
+svg.plan .fixlabel{font-size:300px; font-weight:700; letter-spacing:30px; fill:var(--retained);}
+svg.plan .fixnote{font-size:215px; fill:var(--retained); font-family:var(--mono); letter-spacing:14px;}
+svg.plan .anno{font-size:205px; fill:var(--ink-3); font-family:var(--mono); letter-spacing:14px;}
+svg.plan .fnote{font-size:195px; fill:var(--ink-3); font-family:var(--mono); letter-spacing:16px;}
+svg.plan .dim{stroke:var(--ink-3); stroke-width:22;}
+svg.plan .ext{stroke:var(--ink-3); stroke-width:16;}
+svg.plan .tick{stroke:var(--ink-3); stroke-width:34;}
+svg.plan .dtext{font-size:210px; fill:var(--ink-2); font-family:var(--mono); letter-spacing:8px;}
+svg.plan .furn{fill:none; stroke:var(--furn); stroke-width:40;}
+svg.plan .furnl{stroke:var(--furn); stroke-width:34;}
+svg.plan .chair{fill:none; stroke:var(--furn); stroke-width:34;}
+svg.plan .glaze{stroke:var(--accent); stroke-width:60; opacity:.55;}
+
+@media (max-width:860px){
+  .titleblock{grid-template-columns:1fr;}
+  .tb-main{border-right:none; border-bottom:1px solid var(--rule);}
+  .brief{grid-template-columns:1fr;}
+  .sheet-foot{grid-template-columns:1fr;}
+}
+</style>
+<div class="wrap"><div class="inner">
+
+<header class="titleblock">
+  <div class="tb-main">
+    <p class="eyebrow">Interior layout study &middot; three options</p>
+    <h1>Same shell,<br>three ways to plan it</h1>
+    <p class="lede">The washrooms, balcony, service shafts and main entry are fixed and appear
+    identically on all three plans. Everything inside the line moves. Each option carries the
+    full brief: four cabins, a conference room, a store and a pantry.</p>
+  </div>
+  <div class="tb-meta">
+    <div class="meta-row"><span class="meta-k">Alterable area</span>
+      <span class="meta-v">119.6 m&sup2;</span></div>
+    <div class="meta-row"><span class="meta-k">Overall</span>
+      <span class="meta-v">12100 &times; 10150</span></div>
+    <div class="meta-row"><span class="meta-k">Scale</span>
+      <span class="meta-v">~1:100 @ A3</span></div>
+    <div class="meta-row"><span class="meta-k">Units</span>
+      <span class="meta-v">mm</span></div>
+  </div>
+</header>
+
+<div class="brief">
+  <div>
+    <h2>Fixed &mdash; not touched in any option</h2>
+    <ul>
+      <li>Both <strong>washrooms</strong> and the lobby serving them</li>
+      <li>The <strong>balcony</strong> and the chamfered corner</li>
+      <li>The <strong>duct</strong> at the north-west corner and three service shafts</li>
+      <li><strong>Main entry</strong> on the east wall, and the washroom opening on the west</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Required in every option</h2>
+    <ul>
+      <li><strong>4 cabins</strong> &mdash; 5.1 m&sup2; minimum, one desk and two visitor chairs</li>
+      <li><strong>Conference room</strong> &mdash; 12 seats minimum</li>
+      <li><strong>Store</strong> and <strong>pantry</strong> as separate enclosed rooms</li>
+      <li><strong>Reception</strong> held at the entry, plus print and open workspace</li>
+    </ul>
+  </div>
+</div>
+
+
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="opt-tag">A</span>
+    <h2 class="sheet-title">Boardroom South</h2>
+    <p class="sheet-thesis">Keeps your existing zoning and fixes the circulation. Cabins stay on the blind north wall, the boardroom keeps the long glazed south face, and the open plan gets one clean 1050&nbsp;mm spine instead of desks blocking cabin doors.</p>
+  </header>
+  <div class="plan-frame"><svg class="plan" viewBox="-3100 -1450 16400 12900" role="img" aria-label="Option A floor plan: cabins along the north wall, conference room on the south glazed face." xmlns="http://www.w3.org/2000/svg"><g class="fixed"><rect class="fixzone" x="-1900" y="300" width="1900" height="6700"/><path class="fixzone" d="M -1900 7150 L 1000 7150 L 1000 10150 L -400 10150 L -1900 8900 Z"/><rect class="fixwall" x="-1990" y="210" width="1990" height="90"/><rect class="fixwall" x="-1990" y="300" width="90" height="6700"/><rect class="fixwall" x="-1990" y="3150" width="1990" height="90"/><rect class="fixwall" x="-1990" y="6910" width="1990" height="90"/><text class="fixlabel" x="-950" y="1650" transform="rotate(-90 -950 1650)">WASHROOM</text><text class="fixlabel" x="-950" y="5150" transform="rotate(-90 -950 5150)">WASHROOM</text><text class="fixlabel" x="-500" y="9050" transform="rotate(-90 -500 9050)">BALCONY</text><text class="fixnote" x="-2480" y="3600" transform="rotate(-90 -2480 3600)">EXISTING — NO CHANGE</text></g><path class="plate" d="M 0 0 L 12100 0 L 12100 10150 L 1000 10150 L 1000 6950 L 0 6950 Z"/><rect class="ext-wall" x="0" y="-58" width="12100" height="115"/><rect class="ext-wall" x="12042" y="0" width="115" height="9150"/><path class="door" d="M 12100 10150 A 1000 1000 0 0 1 11100 9150"/><line class="leaf" x1="12100" y1="9150" x2="11100" y2="9150"/><rect class="ext-wall" x="1000" y="10092" width="11100" height="115"/><rect class="ext-wall" x="942" y="6950" width="115" height="3200"/><rect class="ext-wall" x="0" y="6892" width="1000" height="115"/><rect class="ext-wall" x="-58" y="0" width="115" height="5400"/><rect class="ext-wall" x="-58" y="6400" width="115" height="550"/><text class="anno" x="12520" y="9650" transform="rotate(90 12520 9650)">MAIN ENTRY</text><text class="anno" x="380" y="5900" transform="rotate(-90 380 5900)">TO WC</text><line class="dim" x1="0" y1="-780" x2="12100" y2="-780"/><line class="ext" x1="0" y1="0" x2="0" y2="-870"/><line class="ext" x1="12100" y1="0" x2="12100" y2="-870"/><line class="tick" x1="-90" y1="-690" x2="90" y2="-870"/><line class="tick" x1="12010" y1="-690" x2="12190" y2="-870"/><text class="dtext" x="6050" y="-910">12100</text><line class="dim" x1="13280" y1="0" x2="13280" y2="10150"/><line class="ext" x1="12100" y1="0" x2="13370" y2="0"/><line class="ext" x1="12100" y1="10150" x2="13370" y2="10150"/><line class="tick" x1="13190" y1="90" x2="13370" y2="-90"/><line class="tick" x1="13190" y1="10240" x2="13370" y2="10060"/><text class="dtext" x="13150" y="5075" transform="rotate(-90 13150 5075)">10150</text><rect class="serv" x="0" y="0" width="1250" height="2500"/><g transform="rotate(-90 820 1250)"><text class="rlabel" x="820" y="1193" font-size="285" letter-spacing="34">PRINT</text><text class="rarea" x="820" y="1517">3.1</text></g><rect class="room" x="1250" y="0" width="2050" height="2500"/><g><text class="rlabel" x="2275" y="1343" font-size="284" letter-spacing="34">CABIN 4</text><text class="rarea" x="2275" y="1667">5.1</text></g><rect class="furn" x="1525" y="350" width="1500" height="700"/><rect class="chair" x="2035" y="-130" width="480" height="420" rx="90" transform="rotate(180 2275 80)"/><rect class="chair" x="1480" y="1840" width="480" height="420" rx="90" transform="rotate(0 1720 2050)"/><rect class="chair" x="2590" y="1840" width="480" height="420" rx="90" transform="rotate(0 2830 2050)"/><rect class="room" x="3300" y="0" width="2050" height="2500"/><g><text class="rlabel" x="4325" y="1343" font-size="284" letter-spacing="34">CABIN 3</text><text class="rarea" x="4325" y="1667">5.1</text></g><rect class="furn" x="3575" y="350" width="1500" height="700"/><rect class="chair" x="4085" y="-130" width="480" height="420" rx="90" transform="rotate(180 4325 80)"/><rect class="chair" x="3530" y="1840" width="480" height="420" rx="90" transform="rotate(0 3770 2050)"/><rect class="chair" x="4640" y="1840" width="480" height="420" rx="90" transform="rotate(0 4880 2050)"/><rect class="room" x="5350" y="0" width="2050" height="2500"/><g><text class="rlabel" x="6375" y="1343" font-size="284" letter-spacing="34">CABIN 2</text><text class="rarea" x="6375" y="1667">5.1</text></g><rect class="furn" x="5625" y="350" width="1500" height="700"/><rect class="chair" x="6135" y="-130" width="480" height="420" rx="90" transform="rotate(180 6375 80)"/><rect class="chair" x="5580" y="1840" width="480" height="420" rx="90" transform="rotate(0 5820 2050)"/><rect class="chair" x="6690" y="1840" width="480" height="420" rx="90" transform="rotate(0 6930 2050)"/><rect class="room" x="7400" y="0" width="2050" height="2500"/><g><text class="rlabel" x="8425" y="1343" font-size="284" letter-spacing="34">CABIN 1</text><text class="rarea" x="8425" y="1667">5.1</text></g><rect class="furn" x="7675" y="350" width="1500" height="700"/><rect class="chair" x="8185" y="-130" width="480" height="420" rx="90" transform="rotate(180 8425 80)"/><rect class="chair" x="7630" y="1840" width="480" height="420" rx="90" transform="rotate(0 7870 2050)"/><rect class="chair" x="8740" y="1840" width="480" height="420" rx="90" transform="rotate(0 8980 2050)"/><rect class="serv" x="9450" y="0" width="2650" height="2500"/><g><text class="rlabel" x="10775" y="1193" font-size="285" letter-spacing="34">STORE</text><text class="rarea" x="10775" y="1517">6.6</text></g><rect class="furn" x="9600" y="200" width="2350" height="450"/><rect class="furn" x="9600" y="1850" width="2350" height="450"/><rect class="room" x="1000" y="7150" width="7500" height="3000"/><g><text class="rlabel" x="4750" y="8593" font-size="285" letter-spacing="34">CONFERENCE</text><text class="rarea" x="4750" y="8917">22.5 m²</text><text class="rsub" x="4750" y="9147">14 SEATS</text></g><rect class="furn" x="2050" y="7950" width="5400" height="1400" rx="60"/><rect class="chair" x="2260" y="7360" width="480" height="420" rx="90" transform="rotate(0 2500 7570)"/><rect class="chair" x="2260" y="9520" width="480" height="420" rx="90" transform="rotate(180 2500 9730)"/><rect class="chair" x="3160" y="7360" width="480" height="420" rx="90" transform="rotate(0 3400 7570)"/><rect class="chair" x="3160" y="9520" width="480" height="420" rx="90" transform="rotate(180 3400 9730)"/><rect class="chair" x="4060" y="7360" width="480" height="420" rx="90" transform="rotate(0 4300 7570)"/><rect class="chair" x="4060" y="9520" width="480" height="420" rx="90" transform="rotate(180 4300 9730)"/><rect class="chair" x="4960" y="7360" width="480" height="420" rx="90" transform="rotate(0 5200 7570)"/><rect class="chair" x="4960" y="9520" width="480" height="420" rx="90" transform="rotate(180 5200 9730)"/><rect class="chair" x="5860" y="7360" width="480" height="420" rx="90" transform="rotate(0 6100 7570)"/><rect class="chair" x="5860" y="9520" width="480" height="420" rx="90" transform="rotate(180 6100 9730)"/><rect class="chair" x="6760" y="7360" width="480" height="420" rx="90" transform="rotate(0 7000 7570)"/><rect class="chair" x="6760" y="9520" width="480" height="420" rx="90" transform="rotate(180 7000 9730)"/><rect class="chair" x="1430" y="8440" width="480" height="420" rx="90" transform="rotate(90 1670 8650)"/><rect class="chair" x="7590" y="8440" width="480" height="420" rx="90" transform="rotate(270 7830 8650)"/><rect class="serv" x="8500" y="7150" width="1600" height="3000"/><g transform="rotate(-90 9300 8650)"><text class="rlabel" x="9300" y="8593" font-size="285" letter-spacing="34">PANTRY</text><text class="rarea" x="9300" y="8917">4.8</text></g><rect class="furn" x="8650" y="7350" width="1300" height="600"/><rect class="serv" x="10100" y="7150" width="2000" height="3000"/><g><text class="rlabel" x="11100" y="8607" font-size="214" letter-spacing="26">RECEPTION</text><text class="rarea" x="11100" y="8903">6.0</text></g><rect class="furn" x="10300" y="8250" width="1600" height="700"/><rect class="chair" x="10860" y="7640" width="480" height="420" rx="90" transform="rotate(180 11100 7850)"/><rect class="open" x="0" y="2500" width="12100" height="4650"/><rect class="none" x="0" y="2500" width="12100" height="4650"/><g><text class="rlabel" x="5400" y="3060" font-size="230" letter-spacing="28">OPEN WORKSPACE · 18 DESKS</text></g><rect class="furn" x="1200" y="3350" width="1400" height="3600"/><line class="furnl" x1="1200" y1="4550" x2="2600" y2="4550"/><line class="furnl" x1="1200" y1="5750" x2="2600" y2="5750"/><line class="furnl" x1="1900" y1="3350" x2="1900" y2="6950"/><rect class="chair" x="660" y="3740" width="480" height="420" rx="90" transform="rotate(90 900 3950)"/><rect class="chair" x="2660" y="3740" width="480" height="420" rx="90" transform="rotate(270 2900 3950)"/><rect class="chair" x="660" y="4940" width="480" height="420" rx="90" transform="rotate(90 900 5150)"/><rect class="chair" x="2660" y="4940" width="480" height="420" rx="90" transform="rotate(270 2900 5150)"/><rect class="chair" x="660" y="6140" width="480" height="420" rx="90" transform="rotate(90 900 6350)"/><rect class="chair" x="2660" y="6140" width="480" height="420" rx="90" transform="rotate(270 2900 6350)"/><rect class="furn" x="4400" y="3350" width="1400" height="3600"/><line class="furnl" x1="4400" y1="4550" x2="5800" y2="4550"/><line class="furnl" x1="4400" y1="5750" x2="5800" y2="5750"/><line class="furnl" x1="5100" y1="3350" x2="5100" y2="6950"/><rect class="chair" x="3860" y="3740" width="480" height="420" rx="90" transform="rotate(90 4100 3950)"/><rect class="chair" x="5860" y="3740" width="480" height="420" rx="90" transform="rotate(270 6100 3950)"/><rect class="chair" x="3860" y="4940" width="480" height="420" rx="90" transform="rotate(90 4100 5150)"/><rect class="chair" x="5860" y="4940" width="480" height="420" rx="90" transform="rotate(270 6100 5150)"/><rect class="chair" x="3860" y="6140" width="480" height="420" rx="90" transform="rotate(90 4100 6350)"/><rect class="chair" x="5860" y="6140" width="480" height="420" rx="90" transform="rotate(270 6100 6350)"/><rect class="furn" x="7600" y="3350" width="1400" height="3600"/><line class="furnl" x1="7600" y1="4550" x2="9000" y2="4550"/><line class="furnl" x1="7600" y1="5750" x2="9000" y2="5750"/><line class="furnl" x1="8300" y1="3350" x2="8300" y2="6950"/><rect class="chair" x="7060" y="3740" width="480" height="420" rx="90" transform="rotate(90 7300 3950)"/><rect class="chair" x="9060" y="3740" width="480" height="420" rx="90" transform="rotate(270 9300 3950)"/><rect class="chair" x="7060" y="4940" width="480" height="420" rx="90" transform="rotate(90 7300 5150)"/><rect class="chair" x="9060" y="4940" width="480" height="420" rx="90" transform="rotate(270 9300 5150)"/><rect class="chair" x="7060" y="6140" width="480" height="420" rx="90" transform="rotate(90 7300 6350)"/><rect class="chair" x="9060" y="6140" width="480" height="420" rx="90" transform="rotate(270 9300 6350)"/><rect class="furn" x="10250" y="4100" width="1600" height="2100" rx="120"/><text class="fnote" x="11050" y="5220">LOUNGE</text><rect class="part" x="0" y="2455" width="2100" height="90"/><path class="door" d="M 3000 2500 A 900 900 0 0 0 2100 1600"/><line class="leaf" x1="2100" y1="2500" x2="2100" y2="1600"/><rect class="part" x="3000" y="2455" width="1150" height="90"/><path class="door" d="M 5050 2500 A 900 900 0 0 0 4150 1600"/><line class="leaf" x1="4150" y1="2500" x2="4150" y2="1600"/><rect class="part" x="5050" y="2455" width="1150" height="90"/><path class="door" d="M 7100 2500 A 900 900 0 0 0 6200 1600"/><line class="leaf" x1="6200" y1="2500" x2="6200" y2="1600"/><rect class="part" x="7100" y="2455" width="1150" height="90"/><path class="door" d="M 9150 2500 A 900 900 0 0 0 8250 1600"/><line class="leaf" x1="8250" y1="2500" x2="8250" y2="1600"/><rect class="part" x="9150" y="2455" width="1150" height="90"/><path class="door" d="M 11300 2500 A 1000 1000 0 0 0 10300 1500"/><line class="leaf" x1="10300" y1="2500" x2="10300" y2="1500"/><rect class="part" x="11300" y="2455" width="800" height="90"/><rect class="part" x="3255" y="0" width="90" height="2500"/><rect class="part" x="5305" y="0" width="90" height="2500"/><rect class="part" x="7355" y="0" width="90" height="2500"/><rect class="part" x="9405" y="0" width="90" height="2500"/><rect class="part" x="1205" y="0" width="90" height="2500"/><rect class="part" x="1000" y="7105" width="5900" height="90"/><path class="door" d="M 7900 7150 A 1000 1000 0 0 0 6900 6150"/><line class="leaf" x1="6900" y1="7150" x2="6900" y2="6150"/><rect class="part" x="7900" y="7105" width="1000" height="90"/><path class="door" d="M 9800 7150 A 900 900 0 0 0 8900 6250"/><line class="leaf" x1="8900" y1="7150" x2="8900" y2="6250"/><rect class="part" x="9800" y="7105" width="800" height="90"/><rect class="part" x="11800" y="7105" width="300" height="90"/><rect class="part" x="8455" y="7150" width="90" height="3000"/><rect class="part" x="10055" y="7150" width="90" height="3000"/><rect class="shaft" x="0" y="560" width="520" height="1740"/><line class="shaftx" x1="0" y1="560" x2="520" y2="2300"/><line class="shaftx" x1="520" y1="560" x2="0" y2="2300"/><rect class="shaft" x="2570" y="9670" width="1360" height="480"/><line class="shaftx" x1="2570" y1="9670" x2="3930" y2="10150"/><line class="shaftx" x1="3930" y1="9670" x2="2570" y2="10150"/><rect class="shaft" x="8770" y="9670" width="1050" height="480"/><line class="shaftx" x1="8770" y1="9670" x2="9820" y2="10150"/><line class="shaftx" x1="9820" y1="9670" x2="8770" y2="10150"/><rect class="shaft" x="0" y="-650" width="1250" height="650"/><line class="shaftx" x1="0" y1="-650" x2="1250" y2="0"/><line class="shaftx" x1="1250" y1="-650" x2="0" y2="0"/><text class="fixnote" x="625" y="-230">DUCT</text><line class="glaze" x1="1140" y1="9930" x2="12040" y2="9930"/><line class="glaze" x1="170" y1="2700" x2="170" y2="6890"/><line class="dim" x1="1000" y1="10930" x2="8500" y2="10930"/><line class="ext" x1="1000" y1="10150" x2="1000" y2="11020"/><line class="ext" x1="8500" y1="10150" x2="8500" y2="11020"/><line class="tick" x1="910" y1="11020" x2="1090" y2="10840"/><line class="tick" x1="8410" y1="11020" x2="8590" y2="10840"/><text class="dtext" x="4750" y="10800">7500</text><line class="dim" x1="1250" y1="-330" x2="3300" y2="-330"/><line class="ext" x1="1250" y1="0" x2="1250" y2="-420"/><line class="ext" x1="3300" y1="0" x2="3300" y2="-420"/><line class="tick" x1="1160" y1="-240" x2="1340" y2="-420"/><line class="tick" x1="3210" y1="-240" x2="3390" y2="-420"/><text class="dtext" x="2275" y="-460">2050</text></svg></div>
+  <div class="sheet-foot">
+    <section>
+      <h3>Area schedule</h3>
+      <table class="sched">
+        <thead><tr><th>Space</th><th class="n">Size (mm)</th><th class="n">m&sup2;</th></tr></thead>
+        <tbody><tr><td>Cabin 1&ndash;4</td><td class="n">4 &times; 5.1</td><td class="n">20.5</td></tr><tr><td>Conference (14 seats)</td><td class="n">7500 &times; 3000</td><td class="n">22.5</td></tr><tr><td>Store</td><td class="n">2650 &times; 2500</td><td class="n">6.6</td></tr><tr><td>Reception</td><td class="n">2000 &times; 3000</td><td class="n">6.0</td></tr><tr><td>Pantry</td><td class="n">1600 &times; 3000</td><td class="n">4.8</td></tr><tr><td>Print / utility</td><td class="n">1250 &times; 2500</td><td class="n">3.1</td></tr><tr><td>Open workspace &mdash; 18 desks</td><td class="n">&mdash;</td><td class="n">56.1</td></tr>
+          <tr class="total"><td>Alterable floor area</td><td class="n"></td>
+          <td class="n">119.6</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3>Trade-offs</h3>
+      <div class="tradeoffs"><div class="to plus"><span class="m">+</span><span>Least demolition &mdash; the cabin line and boardroom stay put, so most existing partitions and the electrical layout survive.</span></div><div class="to plus"><span class="m">+</span><span>Boardroom seats <strong>14</strong>, the most of any option, and reads well from the entry.</span></div><div class="to minus"><span class="m">&minus;</span><span>The best daylight on the plate is spent on a room used a few hours a week.</span></div><div class="to minus"><span class="m">&minus;</span><span>Lowest desk count &mdash; <strong>18</strong>. The mid-band has to carry all the workstations on its own.</span></div></div>
+    </section>
+  </div>
+  <div class="key">
+    <div><span class="sw w"></span>New / retained partition</div>
+    <div><span class="sw r"></span>No change &mdash; WC, balcony, shafts</div>
+    <div><span class="sw o"></span>Open workspace</div>
+    <div><span class="sw s"></span>Service &amp; support</div>
+  </div>
+</section>
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="opt-tag">B</span>
+    <h2 class="sheet-title">Boardroom East</h2>
+    <p class="sheet-thesis">Moves the conference room off the glazed wall and onto the internal east side, next to the entry. The open plan then takes the whole glazed south face and picks up two more desks without growing the floor plate.</p>
+  </header>
+  <div class="plan-frame"><svg class="plan" viewBox="-3100 -1450 16400 12900" role="img" aria-label="Option B floor plan: conference room moved to the east internal wall, open plan on the glazed faces." xmlns="http://www.w3.org/2000/svg"><g class="fixed"><rect class="fixzone" x="-1900" y="300" width="1900" height="6700"/><path class="fixzone" d="M -1900 7150 L 1000 7150 L 1000 10150 L -400 10150 L -1900 8900 Z"/><rect class="fixwall" x="-1990" y="210" width="1990" height="90"/><rect class="fixwall" x="-1990" y="300" width="90" height="6700"/><rect class="fixwall" x="-1990" y="3150" width="1990" height="90"/><rect class="fixwall" x="-1990" y="6910" width="1990" height="90"/><text class="fixlabel" x="-950" y="1650" transform="rotate(-90 -950 1650)">WASHROOM</text><text class="fixlabel" x="-950" y="5150" transform="rotate(-90 -950 5150)">WASHROOM</text><text class="fixlabel" x="-500" y="9050" transform="rotate(-90 -500 9050)">BALCONY</text><text class="fixnote" x="-2480" y="3600" transform="rotate(-90 -2480 3600)">EXISTING — NO CHANGE</text></g><path class="plate" d="M 0 0 L 12100 0 L 12100 10150 L 1000 10150 L 1000 6950 L 0 6950 Z"/><rect class="ext-wall" x="0" y="-58" width="12100" height="115"/><rect class="ext-wall" x="12042" y="0" width="115" height="9150"/><path class="door" d="M 12100 10150 A 1000 1000 0 0 1 11100 9150"/><line class="leaf" x1="12100" y1="9150" x2="11100" y2="9150"/><rect class="ext-wall" x="1000" y="10092" width="11100" height="115"/><rect class="ext-wall" x="942" y="6950" width="115" height="3200"/><rect class="ext-wall" x="0" y="6892" width="1000" height="115"/><rect class="ext-wall" x="-58" y="0" width="115" height="5400"/><rect class="ext-wall" x="-58" y="6400" width="115" height="550"/><text class="anno" x="12520" y="9650" transform="rotate(90 12520 9650)">MAIN ENTRY</text><text class="anno" x="380" y="5900" transform="rotate(-90 380 5900)">TO WC</text><line class="dim" x1="0" y1="-780" x2="12100" y2="-780"/><line class="ext" x1="0" y1="0" x2="0" y2="-870"/><line class="ext" x1="12100" y1="0" x2="12100" y2="-870"/><line class="tick" x1="-90" y1="-690" x2="90" y2="-870"/><line class="tick" x1="12010" y1="-690" x2="12190" y2="-870"/><text class="dtext" x="6050" y="-910">12100</text><line class="dim" x1="13280" y1="0" x2="13280" y2="10150"/><line class="ext" x1="12100" y1="0" x2="13370" y2="0"/><line class="ext" x1="12100" y1="10150" x2="13370" y2="10150"/><line class="tick" x1="13190" y1="90" x2="13370" y2="-90"/><line class="tick" x1="13190" y1="10240" x2="13370" y2="10060"/><text class="dtext" x="13150" y="5075" transform="rotate(-90 13150 5075)">10150</text><rect class="serv" x="0" y="0" width="1250" height="2500"/><g transform="rotate(-90 820 1250)"><text class="rlabel" x="820" y="1193" font-size="285" letter-spacing="34">PRINT</text><text class="rarea" x="820" y="1517">3.1</text></g><rect class="room" x="1250" y="0" width="2050" height="2500"/><g><text class="rlabel" x="2275" y="1343" font-size="284" letter-spacing="34">CABIN 4</text><text class="rarea" x="2275" y="1667">5.1</text></g><rect class="furn" x="1525" y="350" width="1500" height="700"/><rect class="chair" x="2035" y="-130" width="480" height="420" rx="90" transform="rotate(180 2275 80)"/><rect class="chair" x="1480" y="1840" width="480" height="420" rx="90" transform="rotate(0 1720 2050)"/><rect class="chair" x="2590" y="1840" width="480" height="420" rx="90" transform="rotate(0 2830 2050)"/><rect class="room" x="3300" y="0" width="2050" height="2500"/><g><text class="rlabel" x="4325" y="1343" font-size="284" letter-spacing="34">CABIN 3</text><text class="rarea" x="4325" y="1667">5.1</text></g><rect class="furn" x="3575" y="350" width="1500" height="700"/><rect class="chair" x="4085" y="-130" width="480" height="420" rx="90" transform="rotate(180 4325 80)"/><rect class="chair" x="3530" y="1840" width="480" height="420" rx="90" transform="rotate(0 3770 2050)"/><rect class="chair" x="4640" y="1840" width="480" height="420" rx="90" transform="rotate(0 4880 2050)"/><rect class="room" x="5350" y="0" width="2050" height="2500"/><g><text class="rlabel" x="6375" y="1343" font-size="284" letter-spacing="34">CABIN 2</text><text class="rarea" x="6375" y="1667">5.1</text></g><rect class="furn" x="5625" y="350" width="1500" height="700"/><rect class="chair" x="6135" y="-130" width="480" height="420" rx="90" transform="rotate(180 6375 80)"/><rect class="chair" x="5580" y="1840" width="480" height="420" rx="90" transform="rotate(0 5820 2050)"/><rect class="chair" x="6690" y="1840" width="480" height="420" rx="90" transform="rotate(0 6930 2050)"/><rect class="room" x="7400" y="0" width="2050" height="2500"/><g><text class="rlabel" x="8425" y="1343" font-size="284" letter-spacing="34">CABIN 1</text><text class="rarea" x="8425" y="1667">5.1</text></g><rect class="furn" x="7675" y="350" width="1500" height="700"/><rect class="chair" x="8185" y="-130" width="480" height="420" rx="90" transform="rotate(180 8425 80)"/><rect class="chair" x="7630" y="1840" width="480" height="420" rx="90" transform="rotate(0 7870 2050)"/><rect class="chair" x="8740" y="1840" width="480" height="420" rx="90" transform="rotate(0 8980 2050)"/><rect class="serv" x="9450" y="0" width="2650" height="2500"/><g><text class="rlabel" x="10775" y="1193" font-size="285" letter-spacing="34">STORE</text><text class="rarea" x="10775" y="1517">6.6</text></g><rect class="furn" x="9600" y="200" width="2350" height="450"/><rect class="furn" x="9600" y="1850" width="2350" height="450"/><rect class="room" x="8300" y="2500" width="3800" height="4650"/><g><text class="rlabel" x="10200" y="4768" font-size="285" letter-spacing="34">CONFERENCE</text><text class="rarea" x="10200" y="5092">17.7 m²</text><text class="rsub" x="10200" y="5322">12 SEATS</text></g><rect class="furn" x="9550" y="3400" width="1300" height="3000" rx="60"/><rect class="chair" x="8930" y="3490" width="480" height="420" rx="90" transform="rotate(90 9170 3700)"/><rect class="chair" x="10990" y="3490" width="480" height="420" rx="90" transform="rotate(270 11230 3700)"/><rect class="chair" x="8930" y="4090" width="480" height="420" rx="90" transform="rotate(90 9170 4300)"/><rect class="chair" x="10990" y="4090" width="480" height="420" rx="90" transform="rotate(270 11230 4300)"/><rect class="chair" x="8930" y="4690" width="480" height="420" rx="90" transform="rotate(90 9170 4900)"/><rect class="chair" x="10990" y="4690" width="480" height="420" rx="90" transform="rotate(270 11230 4900)"/><rect class="chair" x="8930" y="5290" width="480" height="420" rx="90" transform="rotate(90 9170 5500)"/><rect class="chair" x="10990" y="5290" width="480" height="420" rx="90" transform="rotate(270 11230 5500)"/><rect class="chair" x="8930" y="5890" width="480" height="420" rx="90" transform="rotate(90 9170 6100)"/><rect class="chair" x="10990" y="5890" width="480" height="420" rx="90" transform="rotate(270 11230 6100)"/><rect class="chair" x="9960" y="2810" width="480" height="420" rx="90" transform="rotate(0 10200 3020)"/><rect class="chair" x="9960" y="6570" width="480" height="420" rx="90" transform="rotate(180 10200 6780)"/><rect class="serv" x="8300" y="7150" width="1800" height="3000"/><g transform="rotate(-90 9200 8650)"><text class="rlabel" x="9200" y="8593" font-size="285" letter-spacing="34">PANTRY</text><text class="rarea" x="9200" y="8917">5.4</text></g><rect class="furn" x="8450" y="7350" width="1500" height="600"/><rect class="serv" x="10100" y="7150" width="2000" height="3000"/><g><text class="rlabel" x="11100" y="8607" font-size="214" letter-spacing="26">RECEPTION</text><text class="rarea" x="11100" y="8903">6.0</text></g><rect class="furn" x="10300" y="8250" width="1600" height="700"/><rect class="chair" x="10860" y="7640" width="480" height="420" rx="90" transform="rotate(180 11100 7850)"/><rect class="open" x="0" y="2500" width="8300" height="4650"/><rect class="none" x="0" y="2500" width="8300" height="4650"/><g><text class="rlabel" x="4100" y="3060" font-size="230" letter-spacing="28">OPEN WORKSPACE · 20 DESKS</text></g><rect class="open" x="1000" y="7150" width="7300" height="3000"/><rect class="furn" x="1200" y="3350" width="1400" height="3600"/><line class="furnl" x1="1200" y1="4550" x2="2600" y2="4550"/><line class="furnl" x1="1200" y1="5750" x2="2600" y2="5750"/><line class="furnl" x1="1900" y1="3350" x2="1900" y2="6950"/><rect class="chair" x="660" y="3740" width="480" height="420" rx="90" transform="rotate(90 900 3950)"/><rect class="chair" x="2660" y="3740" width="480" height="420" rx="90" transform="rotate(270 2900 3950)"/><rect class="chair" x="660" y="4940" width="480" height="420" rx="90" transform="rotate(90 900 5150)"/><rect class="chair" x="2660" y="4940" width="480" height="420" rx="90" transform="rotate(270 2900 5150)"/><rect class="chair" x="660" y="6140" width="480" height="420" rx="90" transform="rotate(90 900 6350)"/><rect class="chair" x="2660" y="6140" width="480" height="420" rx="90" transform="rotate(270 2900 6350)"/><rect class="furn" x="4400" y="3350" width="1400" height="3600"/><line class="furnl" x1="4400" y1="4550" x2="5800" y2="4550"/><line class="furnl" x1="4400" y1="5750" x2="5800" y2="5750"/><line class="furnl" x1="5100" y1="3350" x2="5100" y2="6950"/><rect class="chair" x="3860" y="3740" width="480" height="420" rx="90" transform="rotate(90 4100 3950)"/><rect class="chair" x="5860" y="3740" width="480" height="420" rx="90" transform="rotate(270 6100 3950)"/><rect class="chair" x="3860" y="4940" width="480" height="420" rx="90" transform="rotate(90 4100 5150)"/><rect class="chair" x="5860" y="4940" width="480" height="420" rx="90" transform="rotate(270 6100 5150)"/><rect class="chair" x="3860" y="6140" width="480" height="420" rx="90" transform="rotate(90 4100 6350)"/><rect class="chair" x="5860" y="6140" width="480" height="420" rx="90" transform="rotate(270 6100 6350)"/><rect class="furn" x="1600" y="7500" width="1400" height="2400"/><line class="furnl" x1="1600" y1="8700" x2="3000" y2="8700"/><line class="furnl" x1="2300" y1="7500" x2="2300" y2="9900"/><rect class="chair" x="1060" y="7890" width="480" height="420" rx="90" transform="rotate(90 1300 8100)"/><rect class="chair" x="3060" y="7890" width="480" height="420" rx="90" transform="rotate(270 3300 8100)"/><rect class="chair" x="1060" y="9090" width="480" height="420" rx="90" transform="rotate(90 1300 9300)"/><rect class="chair" x="3060" y="9090" width="480" height="420" rx="90" transform="rotate(270 3300 9300)"/><rect class="furn" x="4800" y="7500" width="1400" height="2400"/><line class="furnl" x1="4800" y1="8700" x2="6200" y2="8700"/><line class="furnl" x1="5500" y1="7500" x2="5500" y2="9900"/><rect class="chair" x="4260" y="7890" width="480" height="420" rx="90" transform="rotate(90 4500 8100)"/><rect class="chair" x="6260" y="7890" width="480" height="420" rx="90" transform="rotate(270 6500 8100)"/><rect class="chair" x="4260" y="9090" width="480" height="420" rx="90" transform="rotate(90 4500 9300)"/><rect class="chair" x="6260" y="9090" width="480" height="420" rx="90" transform="rotate(270 6500 9300)"/><rect class="furn" x="6700" y="7500" width="1400" height="2400" rx="120"/><text class="fnote" x="7400" y="8770">BREAKOUT</text><rect class="part" x="0" y="2455" width="2100" height="90"/><path class="door" d="M 3000 2500 A 900 900 0 0 0 2100 1600"/><line class="leaf" x1="2100" y1="2500" x2="2100" y2="1600"/><rect class="part" x="3000" y="2455" width="1150" height="90"/><path class="door" d="M 5050 2500 A 900 900 0 0 0 4150 1600"/><line class="leaf" x1="4150" y1="2500" x2="4150" y2="1600"/><rect class="part" x="5050" y="2455" width="1150" height="90"/><path class="door" d="M 7100 2500 A 900 900 0 0 0 6200 1600"/><line class="leaf" x1="6200" y1="2500" x2="6200" y2="1600"/><rect class="part" x="7100" y="2455" width="1150" height="90"/><path class="door" d="M 9150 2500 A 900 900 0 0 0 8250 1600"/><line class="leaf" x1="8250" y1="2500" x2="8250" y2="1600"/><rect class="part" x="8300" y="2455" width="700" height="90"/><rect class="part" x="10000" y="2455" width="2100" height="90"/><rect class="part" x="3255" y="0" width="90" height="2500"/><rect class="part" x="5305" y="0" width="90" height="2500"/><rect class="part" x="7355" y="0" width="90" height="2500"/><rect class="part" x="9405" y="0" width="90" height="2500"/><rect class="part" x="1205" y="0" width="90" height="2500"/><rect class="part" x="8255" y="2500" width="90" height="3100"/><path class="door" d="M 8300 6600 A 1000 1000 0 0 1 7300 5600"/><line class="leaf" x1="8300" y1="5600" x2="7300" y2="5600"/><rect class="part" x="8255" y="6600" width="90" height="550"/><rect class="part" x="8300" y="7105" width="600" height="90"/><path class="door" d="M 9800 7150 A 900 900 0 0 0 8900 6250"/><line class="leaf" x1="8900" y1="7150" x2="8900" y2="6250"/><rect class="part" x="9800" y="7105" width="700" height="90"/><rect class="part" x="11700" y="7105" width="400" height="90"/><rect class="part" x="8255" y="7150" width="90" height="3000"/><rect class="part" x="10055" y="7150" width="90" height="3000"/><rect class="shaft" x="0" y="560" width="520" height="1740"/><line class="shaftx" x1="0" y1="560" x2="520" y2="2300"/><line class="shaftx" x1="520" y1="560" x2="0" y2="2300"/><rect class="shaft" x="2570" y="9670" width="1360" height="480"/><line class="shaftx" x1="2570" y1="9670" x2="3930" y2="10150"/><line class="shaftx" x1="3930" y1="9670" x2="2570" y2="10150"/><rect class="shaft" x="8770" y="9670" width="1050" height="480"/><line class="shaftx" x1="8770" y1="9670" x2="9820" y2="10150"/><line class="shaftx" x1="9820" y1="9670" x2="8770" y2="10150"/><rect class="shaft" x="0" y="-650" width="1250" height="650"/><line class="shaftx" x1="0" y1="-650" x2="1250" y2="0"/><line class="shaftx" x1="1250" y1="-650" x2="0" y2="0"/><text class="fixnote" x="625" y="-230">DUCT</text><line class="glaze" x1="1140" y1="9930" x2="12040" y2="9930"/><line class="glaze" x1="170" y1="2700" x2="170" y2="6890"/><line class="dim" x1="8300" y1="-330" x2="12100" y2="-330"/><line class="ext" x1="8300" y1="0" x2="8300" y2="-420"/><line class="ext" x1="12100" y1="0" x2="12100" y2="-420"/><line class="tick" x1="8210" y1="-240" x2="8390" y2="-420"/><line class="tick" x1="12010" y1="-240" x2="12190" y2="-420"/><text class="dtext" x="10200" y="-460">3800</text><line class="dim" x1="1000" y1="10930" x2="8300" y2="10930"/><line class="ext" x1="1000" y1="10150" x2="1000" y2="11020"/><line class="ext" x1="8300" y1="10150" x2="8300" y2="11020"/><line class="tick" x1="910" y1="11020" x2="1090" y2="10840"/><line class="tick" x1="8210" y1="11020" x2="8390" y2="10840"/><text class="dtext" x="4650" y="10800">7300</text><text class="anno" x="4650" y="11650">SOUTH GLAZED FACE &#8212; OPEN PLAN</text></svg></div>
+  <div class="sheet-foot">
+    <section>
+      <h3>Area schedule</h3>
+      <table class="sched">
+        <thead><tr><th>Space</th><th class="n">Size (mm)</th><th class="n">m&sup2;</th></tr></thead>
+        <tbody><tr><td>Cabin 1&ndash;4</td><td class="n">4 &times; 5.1</td><td class="n">20.5</td></tr><tr><td>Conference (12 seats)</td><td class="n">3800 &times; 4650</td><td class="n">17.7</td></tr><tr><td>Store</td><td class="n">2650 &times; 2500</td><td class="n">6.6</td></tr><tr><td>Reception</td><td class="n">2000 &times; 3000</td><td class="n">6.0</td></tr><tr><td>Pantry / breakout</td><td class="n">1800 &times; 3000</td><td class="n">5.4</td></tr><tr><td>Print / utility</td><td class="n">1250 &times; 2500</td><td class="n">3.1</td></tr><tr><td>Open workspace &mdash; 20 desks</td><td class="n">&mdash;</td><td class="n">60.3</td></tr>
+          <tr class="total"><td>Alterable floor area</td><td class="n"></td>
+          <td class="n">119.6</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3>Trade-offs</h3>
+      <div class="tradeoffs"><div class="to plus"><span class="m">+</span><span>The whole south glazed wall goes to the open plan &mdash; the room most people sit in all day gets the best light.</span></div><div class="to plus"><span class="m">+</span><span>Visitors go entry &rarr; reception &rarr; boardroom without crossing the studio floor &mdash; the cleanest client route of the three.</span></div><div class="to plus"><span class="m">+</span><span>Shortest new partition run, roughly <strong>36&nbsp;m</strong>, so it is also the cheapest to build.</span></div><div class="to minus"><span class="m">&minus;</span><span>Boardroom drops to 12 seats and has no window &mdash; it needs a glazed partition to the workspace to avoid feeling like a box.</span></div></div>
+    </section>
+  </div>
+  <div class="key">
+    <div><span class="sw w"></span>New / retained partition</div>
+    <div><span class="sw r"></span>No change &mdash; WC, balcony, shafts</div>
+    <div><span class="sw o"></span>Open workspace</div>
+    <div><span class="sw s"></span>Service &amp; support</div>
+  </div>
+</section>
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="opt-tag">C</span>
+    <h2 class="sheet-title">Cabins East</h2>
+    <p class="sheet-thesis">Stacks the cabins down the east wall and puts the conference room on the north, which leaves one uninterrupted L-shaped studio floor. Cabin&nbsp;4 grows into a 8.8&nbsp;m&sup2; director's room.</p>
+  </header>
+  <div class="plan-frame"><svg class="plan" viewBox="-3100 -1450 16400 12900" role="img" aria-label="Option C floor plan: cabins stacked along the east wall, conference room on the north wall." xmlns="http://www.w3.org/2000/svg"><g class="fixed"><rect class="fixzone" x="-1900" y="300" width="1900" height="6700"/><path class="fixzone" d="M -1900 7150 L 1000 7150 L 1000 10150 L -400 10150 L -1900 8900 Z"/><rect class="fixwall" x="-1990" y="210" width="1990" height="90"/><rect class="fixwall" x="-1990" y="300" width="90" height="6700"/><rect class="fixwall" x="-1990" y="3150" width="1990" height="90"/><rect class="fixwall" x="-1990" y="6910" width="1990" height="90"/><text class="fixlabel" x="-950" y="1650" transform="rotate(-90 -950 1650)">WASHROOM</text><text class="fixlabel" x="-950" y="5150" transform="rotate(-90 -950 5150)">WASHROOM</text><text class="fixlabel" x="-500" y="9050" transform="rotate(-90 -500 9050)">BALCONY</text><text class="fixnote" x="-2480" y="3600" transform="rotate(-90 -2480 3600)">EXISTING — NO CHANGE</text></g><path class="plate" d="M 0 0 L 12100 0 L 12100 10150 L 1000 10150 L 1000 6950 L 0 6950 Z"/><rect class="ext-wall" x="0" y="-58" width="12100" height="115"/><rect class="ext-wall" x="12042" y="0" width="115" height="9150"/><path class="door" d="M 12100 10150 A 1000 1000 0 0 1 11100 9150"/><line class="leaf" x1="12100" y1="9150" x2="11100" y2="9150"/><rect class="ext-wall" x="1000" y="10092" width="11100" height="115"/><rect class="ext-wall" x="942" y="6950" width="115" height="3200"/><rect class="ext-wall" x="0" y="6892" width="1000" height="115"/><rect class="ext-wall" x="-58" y="0" width="115" height="5400"/><rect class="ext-wall" x="-58" y="6400" width="115" height="550"/><text class="anno" x="12520" y="9650" transform="rotate(90 12520 9650)">MAIN ENTRY</text><text class="anno" x="380" y="5900" transform="rotate(-90 380 5900)">TO WC</text><line class="dim" x1="0" y1="-780" x2="12100" y2="-780"/><line class="ext" x1="0" y1="0" x2="0" y2="-870"/><line class="ext" x1="12100" y1="0" x2="12100" y2="-870"/><line class="tick" x1="-90" y1="-690" x2="90" y2="-870"/><line class="tick" x1="12010" y1="-690" x2="12190" y2="-870"/><text class="dtext" x="6050" y="-910">12100</text><line class="dim" x1="13280" y1="0" x2="13280" y2="10150"/><line class="ext" x1="12100" y1="0" x2="13370" y2="0"/><line class="ext" x1="12100" y1="10150" x2="13370" y2="10150"/><line class="tick" x1="13190" y1="90" x2="13370" y2="-90"/><line class="tick" x1="13190" y1="10240" x2="13370" y2="10060"/><text class="dtext" x="13150" y="5075" transform="rotate(-90 13150 5075)">10150</text><rect class="serv" x="0" y="0" width="1250" height="3200"/><g transform="rotate(-90 820 1600)"><text class="rlabel" x="820" y="1543" font-size="285" letter-spacing="34">PRINT</text><text class="rarea" x="820" y="1867">4.0</text></g><rect class="room" x="1250" y="0" width="5500" height="3200"/><g><text class="rlabel" x="4000" y="1543" font-size="285" letter-spacing="34">CONFERENCE</text><text class="rarea" x="4000" y="1867">17.6 m²</text><text class="rsub" x="4000" y="2097">12 SEATS</text></g><rect class="furn" x="2550" y="900" width="2900" height="1400" rx="60"/><rect class="chair" x="2600" y="310" width="480" height="420" rx="90" transform="rotate(0 2840 520)"/><rect class="chair" x="2600" y="2470" width="480" height="420" rx="90" transform="rotate(180 2840 2680)"/><rect class="chair" x="3180" y="310" width="480" height="420" rx="90" transform="rotate(0 3420 520)"/><rect class="chair" x="3180" y="2470" width="480" height="420" rx="90" transform="rotate(180 3420 2680)"/><rect class="chair" x="3760" y="310" width="480" height="420" rx="90" transform="rotate(0 4000 520)"/><rect class="chair" x="3760" y="2470" width="480" height="420" rx="90" transform="rotate(180 4000 2680)"/><rect class="chair" x="4340" y="310" width="480" height="420" rx="90" transform="rotate(0 4580 520)"/><rect class="chair" x="4340" y="2470" width="480" height="420" rx="90" transform="rotate(180 4580 2680)"/><rect class="chair" x="4920" y="310" width="480" height="420" rx="90" transform="rotate(0 5160 520)"/><rect class="chair" x="4920" y="2470" width="480" height="420" rx="90" transform="rotate(180 5160 2680)"/><rect class="chair" x="1930" y="1390" width="480" height="420" rx="90" transform="rotate(90 2170 1600)"/><rect class="chair" x="5590" y="1390" width="480" height="420" rx="90" transform="rotate(270 5830 1600)"/><rect class="room" x="6750" y="0" width="2750" height="3200"/><g><text class="rlabel" x="8125" y="1607" font-size="285" letter-spacing="34">CABIN 4</text><text class="rarea" x="8125" y="1931">8.8</text><text class="rsub" x="8125" y="2161">DIRECTOR</text></g><rect class="furn" x="7375" y="350" width="1500" height="700"/><rect class="chair" x="7885" y="-130" width="480" height="420" rx="90" transform="rotate(180 8125 80)"/><rect class="chair" x="6980" y="2540" width="480" height="420" rx="90" transform="rotate(0 7220 2750)"/><rect class="chair" x="8790" y="2540" width="480" height="420" rx="90" transform="rotate(0 9030 2750)"/><rect class="room" x="9500" y="0" width="2600" height="2500"/><g><text class="rlabel" x="10800" y="1343" font-size="285" letter-spacing="34">CABIN 1</text><text class="rarea" x="10800" y="1667">6.5</text></g><rect class="furn" x="10050" y="350" width="1500" height="700"/><rect class="chair" x="10560" y="-130" width="480" height="420" rx="90" transform="rotate(180 10800 80)"/><rect class="chair" x="9730" y="1840" width="480" height="420" rx="90" transform="rotate(0 9970 2050)"/><rect class="chair" x="11390" y="1840" width="480" height="420" rx="90" transform="rotate(0 11630 2050)"/><rect class="room" x="9500" y="2500" width="2600" height="2500"/><g><text class="rlabel" x="10800" y="3843" font-size="285" letter-spacing="34">CABIN 2</text><text class="rarea" x="10800" y="4167">6.5</text></g><rect class="furn" x="10050" y="2850" width="1500" height="700"/><rect class="chair" x="10560" y="2370" width="480" height="420" rx="90" transform="rotate(180 10800 2580)"/><rect class="chair" x="9730" y="4340" width="480" height="420" rx="90" transform="rotate(0 9970 4550)"/><rect class="chair" x="11390" y="4340" width="480" height="420" rx="90" transform="rotate(0 11630 4550)"/><rect class="room" x="9500" y="5000" width="2600" height="2500"/><g><text class="rlabel" x="10800" y="6343" font-size="285" letter-spacing="34">CABIN 3</text><text class="rarea" x="10800" y="6667">6.5</text></g><rect class="furn" x="10050" y="5350" width="1500" height="700"/><rect class="chair" x="10560" y="4870" width="480" height="420" rx="90" transform="rotate(180 10800 5080)"/><rect class="chair" x="9730" y="6840" width="480" height="420" rx="90" transform="rotate(0 9970 7050)"/><rect class="chair" x="11390" y="6840" width="480" height="420" rx="90" transform="rotate(0 11630 7050)"/><rect class="serv" x="9500" y="7500" width="2600" height="2650"/><g><text class="rlabel" x="10800" y="8768" font-size="285" letter-spacing="34">RECEPTION</text><text class="rarea" x="10800" y="9092">6.9</text></g><rect class="furn" x="9750" y="8500" width="1600" height="700"/><rect class="chair" x="10310" y="7890" width="480" height="420" rx="90" transform="rotate(180 10550 8100)"/><rect class="open" x="0" y="3200" width="9500" height="6950"/><rect class="serv" x="0" y="3200" width="1900" height="1800"/><g><text class="rlabel" x="950" y="4043" font-size="285" letter-spacing="34">STORE</text><text class="rarea" x="950" y="4367">3.4</text></g><rect class="furn" x="100" y="3350" width="1700" height="450"/><rect class="furn" x="100" y="4400" width="1700" height="450"/><rect class="serv" x="7500" y="8000" width="2000" height="2150"/><g><text class="rlabel" x="8500" y="9018" font-size="285" letter-spacing="34">PANTRY</text><text class="rarea" x="8500" y="9342">4.3</text></g><rect class="furn" x="7650" y="8150" width="1700" height="600"/><rect class="none" x="0" y="3200" width="9500" height="6950"/><g><text class="rlabel" x="4400" y="3544" font-size="210" letter-spacing="25">OPEN WORKSPACE · 20 DESKS</text></g><rect class="furn" x="2200" y="3600" width="1400" height="3600"/><line class="furnl" x1="2200" y1="4800" x2="3600" y2="4800"/><line class="furnl" x1="2200" y1="6000" x2="3600" y2="6000"/><line class="furnl" x1="2900" y1="3600" x2="2900" y2="7200"/><rect class="chair" x="1660" y="3990" width="480" height="420" rx="90" transform="rotate(90 1900 4200)"/><rect class="chair" x="3660" y="3990" width="480" height="420" rx="90" transform="rotate(270 3900 4200)"/><rect class="chair" x="1660" y="5190" width="480" height="420" rx="90" transform="rotate(90 1900 5400)"/><rect class="chair" x="3660" y="5190" width="480" height="420" rx="90" transform="rotate(270 3900 5400)"/><rect class="chair" x="1660" y="6390" width="480" height="420" rx="90" transform="rotate(90 1900 6600)"/><rect class="chair" x="3660" y="6390" width="480" height="420" rx="90" transform="rotate(270 3900 6600)"/><rect class="furn" x="5300" y="3600" width="1400" height="3600"/><line class="furnl" x1="5300" y1="4800" x2="6700" y2="4800"/><line class="furnl" x1="5300" y1="6000" x2="6700" y2="6000"/><line class="furnl" x1="6000" y1="3600" x2="6000" y2="7200"/><rect class="chair" x="4760" y="3990" width="480" height="420" rx="90" transform="rotate(90 5000 4200)"/><rect class="chair" x="6760" y="3990" width="480" height="420" rx="90" transform="rotate(270 7000 4200)"/><rect class="chair" x="4760" y="5190" width="480" height="420" rx="90" transform="rotate(90 5000 5400)"/><rect class="chair" x="6760" y="5190" width="480" height="420" rx="90" transform="rotate(270 7000 5400)"/><rect class="chair" x="4760" y="6390" width="480" height="420" rx="90" transform="rotate(90 5000 6600)"/><rect class="chair" x="6760" y="6390" width="480" height="420" rx="90" transform="rotate(270 7000 6600)"/><rect class="furn" x="1600" y="7450" width="1400" height="2400"/><line class="furnl" x1="1600" y1="8650" x2="3000" y2="8650"/><line class="furnl" x1="2300" y1="7450" x2="2300" y2="9850"/><rect class="chair" x="1060" y="7840" width="480" height="420" rx="90" transform="rotate(90 1300 8050)"/><rect class="chair" x="3060" y="7840" width="480" height="420" rx="90" transform="rotate(270 3300 8050)"/><rect class="chair" x="1060" y="9040" width="480" height="420" rx="90" transform="rotate(90 1300 9250)"/><rect class="chair" x="3060" y="9040" width="480" height="420" rx="90" transform="rotate(270 3300 9250)"/><rect class="furn" x="4800" y="7450" width="1400" height="2400"/><line class="furnl" x1="4800" y1="8650" x2="6200" y2="8650"/><line class="furnl" x1="5500" y1="7450" x2="5500" y2="9850"/><rect class="chair" x="4260" y="7840" width="480" height="420" rx="90" transform="rotate(90 4500 8050)"/><rect class="chair" x="6260" y="7840" width="480" height="420" rx="90" transform="rotate(270 6500 8050)"/><rect class="chair" x="4260" y="9040" width="480" height="420" rx="90" transform="rotate(90 4500 9250)"/><rect class="chair" x="6260" y="9040" width="480" height="420" rx="90" transform="rotate(270 6500 9250)"/><rect class="furn" x="7500" y="5250" width="1100" height="900" rx="60"/><rect class="chair" x="7535" y="4660" width="480" height="420" rx="90" transform="rotate(0 7775 4870)"/><rect class="chair" x="7535" y="6320" width="480" height="420" rx="90" transform="rotate(180 7775 6530)"/><rect class="chair" x="8085" y="4660" width="480" height="420" rx="90" transform="rotate(0 8325 4870)"/><rect class="chair" x="8085" y="6320" width="480" height="420" rx="90" transform="rotate(180 8325 6530)"/><text class="fnote" x="8050" y="6500">INFORMAL</text><rect class="part" x="0" y="3155" width="2900" height="90"/><path class="door" d="M 3900 3200 A 1000 1000 0 0 0 2900 2200"/><line class="leaf" x1="2900" y1="3200" x2="2900" y2="2200"/><rect class="part" x="3900" y="3155" width="3400" height="90"/><path class="door" d="M 8200 3200 A 900 900 0 0 0 7300 2300"/><line class="leaf" x1="7300" y1="3200" x2="7300" y2="2300"/><rect class="part" x="8200" y="3155" width="1300" height="90"/><rect class="part" x="1205" y="0" width="90" height="3200"/><rect class="part" x="6705" y="0" width="90" height="3200"/><rect class="part" x="9455" y="0" width="90" height="1300"/><path class="door" d="M 9500 2200 A 900 900 0 0 1 8600 1300"/><line class="leaf" x1="9500" y1="1300" x2="8600" y2="1300"/><rect class="part" x="9455" y="2200" width="90" height="1600"/><path class="door" d="M 9500 4700 A 900 900 0 0 1 8600 3800"/><line class="leaf" x1="9500" y1="3800" x2="8600" y2="3800"/><rect class="part" x="9455" y="4700" width="90" height="1600"/><path class="door" d="M 9500 7200 A 900 900 0 0 1 8600 6300"/><line class="leaf" x1="9500" y1="6300" x2="8600" y2="6300"/><rect class="part" x="9455" y="7200" width="90" height="800"/><rect class="part" x="9455" y="9300" width="90" height="850"/><rect class="part" x="9500" y="2455" width="2600" height="90"/><rect class="part" x="9500" y="4955" width="2600" height="90"/><rect class="part" x="9500" y="7455" width="2600" height="90"/><rect class="part" x="1855" y="3200" width="90" height="700"/><path class="door" d="M 1900 4800 A 900 900 0 0 0 2800 3900"/><line class="leaf" x1="1900" y1="3900" x2="2800" y2="3900"/><rect class="part" x="1855" y="4800" width="90" height="200"/><rect class="part" x="0" y="4955" width="1900" height="90"/><rect class="part" x="7455" y="8000" width="90" height="500"/><path class="door" d="M 7500 9400 A 900 900 0 0 0 8400 8500"/><line class="leaf" x1="7500" y1="8500" x2="8400" y2="8500"/><rect class="part" x="7455" y="9400" width="90" height="750"/><rect class="part" x="7500" y="7955" width="2000" height="90"/><rect class="shaft" x="0" y="560" width="520" height="1740"/><line class="shaftx" x1="0" y1="560" x2="520" y2="2300"/><line class="shaftx" x1="520" y1="560" x2="0" y2="2300"/><rect class="shaft" x="2570" y="9670" width="1360" height="480"/><line class="shaftx" x1="2570" y1="9670" x2="3930" y2="10150"/><line class="shaftx" x1="3930" y1="9670" x2="2570" y2="10150"/><rect class="shaft" x="8770" y="9670" width="1050" height="480"/><line class="shaftx" x1="8770" y1="9670" x2="9820" y2="10150"/><line class="shaftx" x1="9820" y1="9670" x2="8770" y2="10150"/><rect class="shaft" x="0" y="-650" width="1250" height="650"/><line class="shaftx" x1="0" y1="-650" x2="1250" y2="0"/><line class="shaftx" x1="1250" y1="-650" x2="0" y2="0"/><text class="fixnote" x="625" y="-230">DUCT</text><line class="glaze" x1="1140" y1="9930" x2="12040" y2="9930"/><line class="glaze" x1="170" y1="5150" x2="170" y2="6890"/><line class="dim" x1="1250" y1="-330" x2="6750" y2="-330"/><line class="ext" x1="1250" y1="0" x2="1250" y2="-420"/><line class="ext" x1="6750" y1="0" x2="6750" y2="-420"/><line class="tick" x1="1160" y1="-240" x2="1340" y2="-420"/><line class="tick" x1="6660" y1="-240" x2="6840" y2="-420"/><text class="dtext" x="4000" y="-460">5500</text><line class="dim" x1="9500" y1="-330" x2="12100" y2="-330"/><line class="ext" x1="9500" y1="0" x2="9500" y2="-420"/><line class="ext" x1="12100" y1="0" x2="12100" y2="-420"/><line class="tick" x1="9410" y1="-240" x2="9590" y2="-420"/><line class="tick" x1="12010" y1="-240" x2="12190" y2="-420"/><text class="dtext" x="10800" y="-460">2600</text></svg></div>
+  <div class="sheet-foot">
+    <section>
+      <h3>Area schedule</h3>
+      <table class="sched">
+        <thead><tr><th>Space</th><th class="n">Size (mm)</th><th class="n">m&sup2;</th></tr></thead>
+        <tbody><tr><td>Cabin 4 &mdash; director</td><td class="n">2750 &times; 3200</td><td class="n">8.8</td></tr><tr><td>Cabin 1&ndash;3</td><td class="n">3 &times; 6.5</td><td class="n">19.5</td></tr><tr><td>Conference (12 seats)</td><td class="n">5500 &times; 3200</td><td class="n">17.6</td></tr><tr><td>Reception</td><td class="n">2600 &times; 2650</td><td class="n">6.9</td></tr><tr><td>Pantry</td><td class="n">2000 &times; 2150</td><td class="n">4.3</td></tr><tr><td>Print / utility</td><td class="n">1250 &times; 3200</td><td class="n">4.0</td></tr><tr><td>Store</td><td class="n">1900 &times; 1800</td><td class="n">3.4</td></tr><tr><td>Open workspace &mdash; 20 desks</td><td class="n">&mdash;</td><td class="n">55.1</td></tr>
+          <tr class="total"><td>Alterable floor area</td><td class="n"></td>
+          <td class="n">119.6</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h3>Trade-offs</h3>
+      <div class="tradeoffs"><div class="to plus"><span class="m">+</span><span>One continuous open floor instead of a band pinched between two room rows &mdash; much easier to re-plan later.</span></div><div class="to plus"><span class="m">+</span><span>Cabins 1&ndash;3 are <strong>6.5&nbsp;m&sup2;</strong>, roomier than the 5.1&nbsp;m&sup2; in A and B, and the director's cabin is genuinely a different grade of room.</span></div><div class="to minus"><span class="m">&minus;</span><span>Store shrinks to <strong>3.4&nbsp;m&sup2;</strong>, half of what A and B give you, and sits at the far corner from the entry.</span></div><div class="to minus"><span class="m">&minus;</span><span>Most demolition of the three. The whole east wall is new.</span></div></div>
+    </section>
+  </div>
+  <div class="key">
+    <div><span class="sw w"></span>New / retained partition</div>
+    <div><span class="sw r"></span>No change &mdash; WC, balcony, shafts</div>
+    <div><span class="sw o"></span>Open workspace</div>
+    <div><span class="sw s"></span>Service &amp; support</div>
+  </div>
+</section>
+
+<section class="matrix-wrap">
+  <h2>Side by side</h2>
+  <div class="scroll">
+    <table class="matrix">
+      <thead><tr><th>Measure</th>
+        <th><span>A</span>Boardroom South</th>
+        <th><span>B</span>Boardroom East</th>
+        <th><span>C</span>Cabins East</th></tr></thead>
+      <tbody><tr><th>Enclosed cabins</th><td>4</td><td>4</td><td>4</td></tr><tr><th>Conference seats</th><td class="best">14</td><td>12</td><td>12</td></tr><tr><th>Open-plan desks</th><td>18</td><td class="best">20</td><td>20</td></tr><tr><th>Total seated</th><td>22</td><td class="best">24</td><td>24</td></tr><tr><th>Store area</th><td class="best">6.6 m&sup2;</td><td>6.6 m&sup2;</td><td>3.4 m&sup2;</td></tr><tr><th>Pantry area</th><td>4.8 m&sup2;</td><td class="best">5.4 m&sup2;</td><td>4.3 m&sup2;</td></tr><tr><th>South glazed face given to</th><td>Conference</td><td class="best">Open plan</td><td>Open plan</td></tr><tr><th>New partition run (approx.)</th><td>44 m</td><td class="best">36 m</td><td>42 m</td></tr><tr><th>Demolition vs. existing</th><td class="best">Low</td><td>Medium</td><td>High</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="notes">
+  <h2>Read this before you pick</h2>
+  <div class="notes-body">
+    <div>
+      <h3>What I measured from</h3>
+      <p>Dimensions are scaled off your JPEG using the printed strings on it &mdash; the 2000 mm
+      cabin bays, 2500 mm cabin depth, 7500 &times; 3000 conference room and 2200 mm reception.
+      Everything else is derived from those, so treat the overall 12100 &times; 10150 as
+      <strong>&plusmn;2&ndash;3%</strong>. Send me the DWG or a dimensioned survey and I will
+      redraw all three to exact sizes.</p>
+    </div>
+    <div>
+      <h3>The one assumption that matters</h3>
+      <p>I have assumed the <strong>south and lower-west faces are glazed</strong>, since the
+      balcony and the chamfered corner sit on that side. That assumption is what drives Option B
+      and C. If the windows are actually on the north or east, tell me &mdash; B and C flip, and
+      A becomes the strong scheme.</p>
+    </div>
+    <div>
+      <h3>Why the desks run this way</h3>
+      <p>Benches run north&ndash;south, 1200 &times; 700 per desk, back to back, with 900 mm of
+      seat-and-pass either side &mdash; the same arrangement as your current drawing, and the only
+      one that fits the 4650 mm band between the cabin line and the south rooms. Two benches
+      east&ndash;west would need 6400 mm and does not fit, which is what caps every option near
+      20 desks.</p>
+    </div>
+    <div>
+      <h3>Where I would go</h3>
+      <p><strong>Option B.</strong> It is the cheapest to build, seats the most people, puts
+      the open plan on the best light and keeps clients out of the studio &mdash; and the only
+      thing it gives up is two boardroom seats. Take A if the boardroom is genuinely the room you sell from and
+      you want a view in it.</p>
+    </div>
+  </div>
+</section>
+
+</div></div>
