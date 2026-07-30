@@ -29,15 +29,15 @@ NORTH   = 2526
 # Cabin 1 runs east to the aisle: the store leaves the north band so that every
 # east-strip room can take a door off the east aisle instead of being landlocked.
 BAYS    = [(0, 1217, "PRINT"), (1217, 3217, "CABIN 4"), (3243, 5243, "CABIN 3"),
-           (5268, 7268, "CABIN 2"), (7294, 9700, "CABIN 1")]
+           (5268, 7268, "CABIN 2"), (7294, 9375, "CABIN 1")]
 CAB_DOORS = [(2451, 3201), (4477, 5227), (6502, 7252), (8528, 9278)]
 
 # ------------------------------------------------------------- zoning ------
-XE      = 9700                          # east strip starts here
-W_WALK  = 1100                          # west walkway, serves both WC doors
+XE      = 9375                          # east strip starts here
+W_WALK  = 1000                          # west walkway, serves both WC doors
 N_AISLE = 1000                          # north aisle, serves cabins + store
 E_AISLE = 900                           # east aisle, serves meeting/pantry/recn
-DW, DD  = 1100, 600                     # workstation module
+DW, DD  = 1067, 600                     # workstation module - 3'-6" wide
 SEAT    = 750                           # chair + pass zone
 
 MEET   = (XE, 0,    W, 5800)      # full-height east room, reachable from the aisle
@@ -47,7 +47,7 @@ RECN   = (XE, 8400, W, D)
 EAST_DOORS = [("Meeting", 2800, 3550), ("Store", 6200, 6950),
               ("Pantry", 7600, 8350), ("Recn", 8700, 9450)]
 
-ROW_X0, ROW_X1 = W_WALK, XE - E_AISLE   # 1100 .. 8800
+ROW_X0, ROW_X1 = W_WALK, XE - E_AISLE   # 1000 .. 8475
 
 # ------------------------------------------------------------- benches -----
 def rows():

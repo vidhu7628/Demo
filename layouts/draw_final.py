@@ -142,14 +142,14 @@ def plan():
         g.append(label((x0 + x1) / 2, 1750, name, span=x1 - x0))
     # ---- east strip
     g.append(rect(XE, 0, W - XE, 5800, "room"))
-    g.append(label((XE + W) / 2, 5330, "MEETING", "15.2 m² · 12 SEATS", span=W - XE))
-    g.append(rect(10410, 700, 1200, 4200, "furn"))
+    g.append(label((XE + W) / 2, 5330, "MEETING", "17.1 m² · 12 SEATS", span=W - XE))
+    g.append(rect(XE + 872, 700, 1200, 4200, "furn"))
     for i in range(6):            # 6 a side at 700 centres = 12 places
         cy = 700 + 4200 * (i + .5) / 6
-        g.append(chair(10060, cy, 90)); g.append(chair(11960, cy, 270))
+        g.append(chair(XE + 492, cy, 90)); g.append(chair(XE + 2452, cy, 270))
 
     g.append(rect(XE, 5800, W - XE, 1700, "serv"))
-    g.append(label((XE + W) / 2, 6900, "STORE", "4.5", span=W - XE))
+    g.append(label((XE + W) / 2, 6900, "STORE", "5.0", span=W - XE))
     g.append(rect(XE + 170, 5950, 2280, 420, "furn"))
 
     g.append(rect(XE, 7500, W - XE, 900, "serv"))
@@ -157,9 +157,9 @@ def plan():
     g.append(label((XE + W) / 2, 8150, "PANTRY", span=W - XE, fs=195))
 
     g.append(rect(XE, 8400, W - XE, D - 8400, "serv"))
-    g.append(label((XE + W) / 2, 8990, "RECEPTION", "4.9", span=W - XE, fs=225))
-    g.append(rect(10000, 9520, 1900, 620, "furn"))
-    g.append(chair(10950, 9270, 180))
+    g.append(label((XE + W) / 2, 8990, "RECEPTION", "5.6", span=W - XE, fs=225))
+    g.append(rect(XE + 420, 9520, 2100, 620, "furn"))
+    g.append(chair(XE + 1470, 9270, 180))
 
     # ---- open plan
     for r in F.ROWS:
@@ -206,7 +206,7 @@ def plan():
     g.append('<text class="fixnote" x="-968" y="-280">DUCT</text>')
 
     # ---- walkway callouts
-    g.append(f'<text class="walk-t" x="550" y="5600" transform="rotate(-90 550 5600)">WEST WALKWAY 1100</text>')
+    g.append(f'<text class="walk-t" x="550" y="5600" transform="rotate(-90 550 5600)">WEST WALKWAY 1000</text>')
     g.append(f'<text class="walk-t" x="4300" y="3110">NORTH AISLE 1000 — SERVES ALL FOUR CABINS</text>')
     g.append(f'<text class="walk-t" x="9250" y="5600" transform="rotate(-90 9250 5600)">EAST AISLE 900</text>')
     g.append(f'<text class="anno" x="{W+430}" y="9530" transform="rotate(90 {W+430} 9530)">MAIN ENTRY</text>')
@@ -216,7 +216,7 @@ def plan():
     # ---- dimensions
     g.append(dim(0, 0, W, 0, str(W), off=-900))
     g.append(dim(W, 0, W, D, str(D), off=1250))
-    g.append(dim(F.ROW_X0, D, F.ROW_X1, D, "7700 BENCH RUN — 7 DESKS PER SIDE", off=800))
+    g.append(dim(F.ROW_X0, D, F.ROW_X1, D, "7475 BENCH RUN — 7 DESKS PER SIDE", off=800))
     g.append(dim(XE, 0, W, 0, str(W - XE), off=-380))
     return "".join(g)
 
